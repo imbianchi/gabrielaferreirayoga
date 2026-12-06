@@ -188,24 +188,21 @@ function renderPrograms() {
 }
 
   // A program's badge state, recomputed on every build (the deploy workflow
-  // rebuilds daily so this stays correct without a content change):
-  //  - "available": from its first Monday class until the first Monday of the
-  //    next month — the last class's week runs through the following Sunday,
-  //    even when it spills into the next month (e.g. Oct 2026's last class on
-  //    the 26th stays available until Nov 2).
+  // rebuilds on a schedule so this stays correct without a content change).
+  // Times are Europe/Lisbon wall-clock, whatever the build machine's timezone:
+  //  - "available": from its first Monday class until 20:00 on the day of its
+  //    last Monday class — classes are on Mondays, so nothing is left after it.
   //  - "enrolling": from when its content is published in
   //    data/currentProgram.json until its own first Monday class.
-  // The two windows never overlap for one program, but adjacent programs
-  // can each show their own badge at once during the handover week.
 function badgeStateFor(program) {
-  const today = new Date();
+  const today = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Lisbon' }));
   const mondays = mondaysInMonth(program.month);
-  
+
   const firstClass = new Date(mondays[0]);
   firstClass.setHours(0, 0, 0, 0);
 
-  const availableUntil = new Date(year, program.month, 1);
-  while (availableUntil.getDay() !== 1) availableUntil.setDate(availableUntil.getDate() + 1);
+  const availableUntil = new Date(mondays.at(-1));
+  availableUntil.setHours(20, 0, 0, 0);
 
   if (today >= firstClass && today < availableUntil) {
     return 'available';
