@@ -69,6 +69,7 @@ content:
           - { name: subTitle, label: Subtítulo, type: string, required: true }
           - { name: wordToHighlight, label: Palavras em itálico no subtítulo, type: string, description: "Copia as palavras exatamente como estão no subtítulo. Se não coincidirem, simplesmente não ficam em itálico." }
           - { name: textSummary, label: Texto, type: text, required: true }
+          - { name: showMonth, label: Mostrar o mês e os selos, type: boolean, default: true, description: "Ligado: mostra o nome do mês e os selos \"Inscrição aberta\" / \"Disponível\". Desligado: ficam ambos escondidos no site." }
           - name: programs
             label: Programas
             type: object
