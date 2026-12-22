@@ -4,6 +4,7 @@
   "subTitle": "Um trabalho para levar",
   "wordToHighlight": "para a vida.",
   "textSummary": "Em janeiro, trabalhamos Prosperidade em quatro aulas com um fio condutor. Podes acompanhar o mês ou participar numa aula, com uma proposta própria e sem precisares de ter frequentado as anteriores.",
+  "showMonth": false,
   "programs": [
     {
       "month": 1,

@@ -35,6 +35,8 @@
   color: var(--color-light-green);
   line-height: 1;
 }
+/* No month label: line the number up with the title instead. */
+.path__item--no-month { align-items: baseline; }
 .path__content {
   grid-column: 2;
   display: flex;

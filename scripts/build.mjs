@@ -167,6 +167,8 @@ function renderPrograms() {
   $('.path__lead').text(json.textSummary);
 
   const programs = json.programs;
+  // Off when the items are not monthly programs: hides month names and badges.
+  const showMonth = json.showMonth !== false;
   // Sign-ups for a program open once its content is published as the
   // current program in data/currentProgram.json (the push triggers a deploy).
   const publishedMonth = readJSON('data/currentProgram.json').month;
@@ -217,7 +219,7 @@ function badgeStateFor(program) {
 
   const items = programs
     .map((program, index) => {
-      const state = badgeStateFor(program);
+      const state = showMonth ? badgeStateFor(program) : null;
       const badge =
         state === 'available'
           ? `<div class="path__badge-col"><span class="badge-available">Disponível</span></div>`
@@ -225,10 +227,10 @@ function badgeStateFor(program) {
           ? `<div class="path__badge-col"><span class="badge-enrolling">Inscrição aberta</span></div>`
           : '';
       return `
-        <li class="path__item reveal${state ? ` is-${state}` : ''}">
+        <li class="path__item reveal${showMonth ? '' : ' path__item--no-month'}${state ? ` is-${state}` : ''}">
           <span class="path__num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
           <div class="path__content">
-            <span class="path__month">${monthLabel(program.month)}</span>
+            ${showMonth ? `<span class="path__month">${monthLabel(program.month)}</span>` : ''}
             <h3 class="path__title">${program.title}</h3>
             <p class="path__desc">${program.textSummary}</p>
           </div>
